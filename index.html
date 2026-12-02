@@ -624,6 +624,15 @@ body { padding-bottom: 46px; }
 .ft-link:hover { color: var(--primary-blue); }
 .lk-ta { width: 100%; height: 180px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--input-bg); color: var(--text-main); font: 12px/1.5 monospace; padding: 8px; margin-bottom: 12px; resize: none; }
 .lk-a { display: block; margin-bottom: 10px; color: var(--primary-blue); font-size: 13px; text-decoration: none; }
+
+/* ===== 补丁6：账号信息收进页脚小字 ===== */
+.ft-user { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: 12px; color: #bbb; }
+.ft-user .level-badge { background: none; padding: 0; font-size: 12px; color: inherit; }
+.ft-user #userGold { font-family: inherit; font-weight: normal; }
+.ft-user .fa-coins { font-size: 11px; }
+.ft-link { cursor: pointer; color: inherit; transition: color .2s; }
+.ft-link:hover { color: var(--primary-blue); }
+#userNameDisplay { margin-right: 0; }
 </style>
 </head>
 <body>
@@ -631,26 +640,7 @@ body { padding-bottom: 46px; }
   
 
   <!-- 用户状态栏 -->
-  <div class="user-bar" id="userBar">
-    <div class="ub-main">
-      <span id="levelBadge" class="level-badge">Lv.1</span>
-      <div id="authContainer">
-        <button class="auth-btn" id="loginBtn" onclick="showAuthModal()">登录 / 存档</button>
-        <div id="userInfo" style="display:none; align-items:center;"><span id="userNameDisplay" class="user-name"></span></div>
-      </div>
-      <button class="icon-btn ub-toggle" onclick="document.getElementById('userBar').classList.toggle('open')" title="展开 / 收起"><i class="fas fa-chevron-right"></i></button>
-    </div>
-    <div class="ub-more"><div class="ub-inner">
-      <span id="levelTitle">小虾米</span>
-      <div class="divider"></div>
-      <i class="fas fa-coins" style="color:#f39c12; font-size:12px;"></i>
-      <span id="userGold" style="font-family: monospace; font-weight:bold;">0</span>
-      <div class="divider ub-logout"></div>
-      <span class="logout-btn ub-logout" onclick="handleLogout()">退出</span>
-      <div class="divider"></div>
-      <button class="icon-btn" onclick="toggleDarkMode()" title="深色模式"><i class="fas fa-moon"></i></button>
-    </div></div>
-  </div>
+  
 
   <!-- 登录框 -->
   <div class="modal-overlay" id="authModal">
@@ -772,7 +762,19 @@ body { padding-bottom: 46px; }
 
   </div>
 
-  <div class="footer">Created by He Yan | © 2025 12 | <span id="syncStatus">云端未连接</span> | <span class="ft-link" onclick="lkOpenEdit()">编辑链接</span></div>
+  <div class="footer">Created by He Yan | © 2025 12 | <span id="syncStatus">云端未连接</span> | <span class="ft-link" onclick="lkOpenEdit()">编辑链接</span>
+<div class="ft-user">
+    <span id="levelBadge" class="level-badge">Lv.1</span>
+    <span id="levelTitle">小虾米</span>
+    <span>·</span>
+    <span><i class="fas fa-coins"></i> <span id="userGold">0</span></span>
+    <span>·</span>
+    <span class="ft-link" id="loginBtn" onclick="showAuthModal()">登录 / 存档</span>
+    <span id="userInfo" style="display:none; align-items:center; gap:6px;"><span id="userNameDisplay"></span><span class="ft-link" onclick="handleLogout()">退出</span></span>
+    <span>·</span>
+    <span class="ft-link" onclick="toggleDarkMode()" title="深色模式"><i class="fas fa-moon"></i></span>
+  </div>
+</div>
 
   <!-- 侧边栏：多页轮播 -->
   <button id="sideTab" onclick="toggleSide()" title="更多">
@@ -2225,18 +2227,25 @@ body { padding-bottom: 46px; }
     if (!c || !c.owner || !c.repo) return window.lkSettings();
     if (!c.token) return exportDialog(c, '未填写 Token，用手动方式同步。');
     const api = 'https://api.github.com/repos/' + c.owner + '/' + c.repo + '/contents/' + (c.path || 'links.json');
-    const hd = { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json' };
+    const hd = { Authorization: 'Bearer ' + c.token.trim(), Accept: 'application/vnd.github+json' };
+    const fatal = m => { const e = new Error(m); e.fatal = true; return e; };
     msg('同步中…');
     try {
       let sha;
       const r = await fetch(api + '?ref=' + encodeURIComponent(c.branch || 'main'), { headers: hd });
-      if (r.ok) sha = (await r.json()).sha; else if (r.status !== 404) throw new Error('读取失败 ' + r.status);
+      if (r.ok) sha = (await r.json()).sha;
+      else if (r.status === 401) throw fatal('Token 无效或已过期（401）。请点「设置」，重新生成 Token 并粘贴。');
+      else if (r.status === 403) throw fatal('Token 没有读写权限（403）。创建 Token 时 Contents 要选 Read and write。');
+      else if (r.status !== 404) throw fatal('读取失败 ' + r.status);
       const body = { message: '更新网址导航', content: b64(JSON.stringify(LINKS, null, 2)), branch: c.branch || 'main' };
       if (sha) body.sha = sha;
       const p = await fetch(api, { method: 'PUT', headers: hd, body: JSON.stringify(body) });
-      if (!p.ok) throw new Error('写入失败 ' + p.status);
+      if (!p.ok) throw fatal(p.status === 404 ? '写入失败（404）：用户名/仓库名/分支填错了，或 Token 没有授权这个仓库。' : p.status === 401 || p.status === 403 ? 'Token 没有写入权限（' + p.status + '）。Contents 要选 Read and write。' : '写入失败 ' + p.status);
       dirty = false; saveLocal(); msg('✔ 已同步到 GitHub（约 1 分钟后生效）', true);
-    } catch (e) { msg('直接提交失败：' + e.message, false); exportDialog(c, '连不上 GitHub 接口（' + e.message + '），改用手动方式。'); }
+    } catch (e) {
+      if (e.fatal) { msg(e.message, false); alert(e.message); }
+      else { msg('连不上 GitHub 接口', false); exportDialog(c, '网络连不上 GitHub 接口，改用手动方式。'); }
+    }
   };
 
   // 启动
