@@ -1,0 +1,27 @@
+name: update-hot
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  hot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch weibo hot search
+        run: |
+          curl -s --max-time 20 \
+            -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36' \
+            -H 'Referer: https://weibo.com/' \
+            'https://weibo.com/ajax/side/hotSearch' -o raw.json || true
+          jq -e '[.data.realtime[] | select(.is_ad != 1) | .word][:20] | select(length >= 5)' raw.json > hot.new && mv hot.new hot.json || echo "fetch failed, keep old hot.json"
+          rm -f raw.json hot.new
+      - name: commit
+        run: |
+          [ -f hot.json ] || exit 0
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add hot.json
+          git diff --cached --quiet || (git commit -m "update hot" && git push)
