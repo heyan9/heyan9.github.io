@@ -2161,7 +2161,8 @@ async function lkPush(manual) {
   }
   lkMsg('同步中…');
   try {
-    let o = await new AV.Query('SiteLinks').equalTo('key', 'links').first();
+    let o = null;
+    try { o = await new AV.Query('SiteLinks').equalTo('key', 'links').first(); } catch (e) { if (e.code !== 101) throw e; } // 101 = 这个 Class 还没创建，属正常
     if (!o) {
       o = new AV.Object('SiteLinks'); o.set('key', 'links');
       const acl = new AV.ACL(); acl.setPublicReadAccess(true); acl.setWriteAccess(currentUser, true); o.setACL(acl);
@@ -2171,6 +2172,7 @@ async function lkPush(manual) {
     lkSaveLocal(false); lkMsg('✔ 已同步到云端', true);
   } catch (e) { lkMsg('同步失败：' + (e.message || e), false); }
 }
+// 启动：本机有未同步修改就用本机的，否则读取云端
 // 启动：本机有未同步修改就用本机的，否则读取云端
 (function lkInit() {
   let local = null; try { local = JSON.parse(localStorage.getItem(LK_KEY) || 'null'); } catch (e) {}
