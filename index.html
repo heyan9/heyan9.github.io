@@ -659,8 +659,7 @@ body.side-open #sideTab { display: none; }
         <span id="lkMsg"></span>
         <span id="lkAdmin" style="display:none; gap:8px;">
           <button onclick="lkAdd()"><i class="fas fa-plus"></i> 添加</button>
-          <button onclick="lkPush(true)"><i class="fab fa-github"></i> 同步</button>
-          <button onclick="lkSettings()"><i class="fas fa-cog"></i> 设置</button>
+          <button onclick="lkPush(true)"><i class="fas fa-cloud-arrow-up"></i> 同步</button>
         </span>
         <button onclick="lkToggleEdit()"><i class="fas fa-check"></i> 完成</button>
       </div>
@@ -2088,7 +2087,7 @@ body.side-open #sideTab { display: none; }
 </script>
 <script>
 // ================= 链接编辑器（本地保存 + 同步到 GitHub） =================
-const DEFAULT_LINKS = [{"name":"大肥鱼女儿","url":"https://heyan9.github.io/dafeiyu/"},{"name":"奇的放大镜","url":"https://heyan9.pages.dev/qifangda.html"},{"name":"pose","url":"https://heyan9.github.io/posep/"},{"name":"邮箱","url":"https://mailhub-gamma.vercel.app/"},{"name":"F1赛事","url":"https://heyan9.pages.dev/F1.html"},{"name":"看剧","url":"https://zhaoju1.com/?channel=anime&year=2025"},{"name":"排座位","url":"https://heyan9.pages.dev/pai.html"},{"name":"良心云","url":"https://xn--9kqz23b19z.com/#/dashboard"},{"name":"何岩机场","url":"https://heyan9.pages.dev/air.html"},{"name":"读书","url":"https://www.tboxn.com/1504.html"},{"name":"数码排行","url":"https://heyan9.pages.dev/shu3.html"},{"name":"从夯到拉","url":"https://heyan9.pages.dev/hang.html"},{"name":"自动电视","url":"https://heyan9.pages.dev/tv.html"},{"name":"提词器","url":"https://heyan9.pages.dev/ticiqi2.html"},{"name":"做菜助手","url":"https://heyan9.pages.dev/heyanzuocai.html"},{"name":"ai生图助手","url":"https://heyan9.pages.dev/shengtu.html"},{"name":"webp转换","url":"https://heyan9.pages.dev/PNGTOOL.html"},{"name":"在线游戏","url":"https://www.yikm.net/"},{"name":"吾爱破解","url":"https://www.52pojie.cn/"},{"name":"今日头条","url":"https://www.toutiao.com/"},{"name":"Google","url":"https://www.google.com.hk/"},{"name":"88影视","url":"https://www.88mv.org/?ref=88ys.cn"},{"name":"视频BT","url":"https://www.66yingshi.com/"},{"name":"Waifu2x","url":"https://waifu2x.udp.jp/"},{"name":"DXOmark","url":"https://www.dxomark.com/"},{"name":"AI 拓图","url":"https://clipdrop.co/uncrop"},{"name":"Github","url":"https://github.com/"},{"name":"蓝奏云","url":"https://pc.woozooo.com/"},{"name":"在线翻译","url":"https://fanyi.youdao.com/index.html#/"},{"name":"CCTV直播","url":"https://tv.cctv.com/live/index.shtml"},{"name":"无损音乐","url":"https://www.aac.cx/"},{"name":"安卓应用","url":"https://cn.uptodown.com/"},{"name":"文本转语音","url":"https://fish.audio/zh-CN/app/text-to-speech/?modelId=1eb3d204be4649eca51dddaedb513d9a"},{"name":"最新clash","url":"https://github.com/clashbk/clash/wiki/flclash"},{"name":"墨迹天气","url":"https://tianqi.moji.com/weather/china/hunan/miluo"},{"name":"壁纸下载","url":"https://wallpapercave.com/"},{"name":"微信读书","url":"https://weread.qq.com/web/shelf"},{"name":"PDF转换","url":"https://www.ilovepdf.com/"},{"name":"录音转文本","url":"https://ucnrbg5e0s07.feishu.cn/minutes/home"},{"name":"转转大师","url":"https://pdftoword.55.la/"},{"name":"Z-Library","url":"https://zh.z-library.se/"},{"name":"在线扫描","url":"https://onlinecamscanner.com/zh-Hans/"},{"name":"分离人声","url":"https://vocalremover.org/zh/"},{"name":"21点","url":"https://heyan9.pages.dev/21.html"},{"name":"mm","url":"https://heyan9.pages.dev/mm.html"},{"name":"pr","url":"https://www.pornhub.com/"},{"name":"【迷梦回声】","url":"https://heyan9.pages.dev/mi.html"}];
+const DEFAULT_LINKS = [{"name":"大肥鱼女儿","url":"https://heyan9.github.io/dafeiyu/"},{"name":"奇的放大镜","url":"https://heyan9.pages.dev/qifangda.html"},{"name":"pose","url":"https://heyan9.github.io/posep/"},{"name":"邮箱","url":"https://mailhub-gamma.vercel.app/"},{"name":"F1赛事","url":"https://heyan9.pages.dev/F1.html"},{"name":"看剧","url":"https://zhaoju1.com/?channel=anime&year=2025"},{"name":"排座位","url":"https://heyan9.pages.dev/pai.html"},{"name":"良心云","url":"https://xn--9kqz23b19z.com/#/dashboard"},{"name":"何岩机场","url":"https://heyan9.pages.dev/air.html"},{"name":"读书","url":"https://www.tboxn.com/1504.html"},{"name":"数码排行","url":"https://heyan9.pages.dev/shu3.html"},{"name":"从夯到拉","url":"https://heyan9.pages.dev/hang.html"},{"name":"自动电视","url":"https://heyan9.pages.dev/tv.html"},{"name":"提词器","url":"https://heyan9.pages.dev/ticiqi2.html"},{"name":"做菜助手","url":"https://heyan9.pages.dev/heyanzuocai.html"},{"name":"ai生图助手","url":"https://heyan9.pages.dev/shengtu.html"},{"name":"webp转换","url":"https://heyan9.pages.dev/PNGTOOL.html"},{"name":"在线游戏","url":"https://www.yikm.net/"},{"name":"吾爱破解","url":"https://www.52pojie.cn/"},{"name":"今日头条","url":"https://www.toutiao.com/"},{"name":"Google","url":"https://www.google.com.hk/"},{"name":"88影视","url":"https://www.88mv.org/?ref=88ys.cn"},{"name":"视频BT","url":"https://www.66yingshi.com/"},{"name":"Waifu2x","url":"https://waifu2x.udp.jp/"},{"name":"DXOmark","url":"https://www.dxomark.com/"},{"name":"AI 拓图","url":"https://clipdrop.co/uncrop"},{"name":"Github","url":"https://github.com/"},{"name":"蓝奏云","url":"https://pc.woozooo.com/"},{"name":"在线翻译","url":"https://fanyi.youdao.com/index.html#/"},{"name":"CCTV直播","url":"https://tv.cctv.com/live/index.shtml"},{"name":"无损音乐","url":"https://www.aac.cx/"},{"name":"安卓应用","url":"https://cn.uptodown.com/"},{"name":"文本转语音","url":"https://fish.audio/zh-CN/app/text-to-speech/?modelId=1eb3d204be4649eca51dddaedb513d9a"},{"name":"最新clash","url":"https://github.com/clashbk/clash/wiki/flclash"},{"name":"墨迹天气","url":"https://tianqi.moji.com/weather/china/hunan/miluo"},{"name":"壁纸下载","url":"https://wallpapercave.com/"},{"name":"微信读书","url":"https://weread.qq.com/web/shelf"},{"name":"PDF转换","url":"https://www.ilovepdf.com/"},{"name":"录音转文本","url":"https://ucnrbg5e0s07.feishu.cn/minutes/home"},{"name":"转转大师","url":"https://pdftoword.55.la/"},{"name":"Z-Library","url":"https://zh.z-library.se/"},{"name":"在线扫描","url":"https://onlinecamscanner.com/zh-Hans/"},{"name":"分离人声","url":"https://vocalremover.org/zh/"},{"name":"21点","url":"https://heyan9.pages.dev/21.html"},{"name":"mm","url":"https://heyan9.pages.dev/mm.html"},{"name":"pr","url":"https://www.pornhub.com/"},{"name":"【迷梦回声】","url":"https://heyan9.pages.dev/mi.html"},{"name":"免费Token","url":"https://modelscope.cn/magicube/usage?tab=record"}];
 const LK_KEY = 'heyanLinksV1', GH_KEY = 'heyanGhCfg';
 let LINKS = DEFAULT_LINKS.slice(), lkEditing = false, lkTimer = null;
 const lkEsc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2124,9 +2123,8 @@ function lkAdd() {
 }
 function lkChanged() {
   lkSaveLocal(true); lkRender();
-  const c = lkCfg();
-  if (c && c.token) { lkMsg('已修改，稍后自动同步…'); clearTimeout(lkTimer); lkTimer = setTimeout(() => lkPush(false), 1500); }
-  else lkMsg('已保存在本机（未配置 GitHub，点「设置」）');
+  if (typeof currentUser !== 'undefined' && currentUser) { lkMsg('已修改，稍后自动同步…'); clearTimeout(lkTimer); lkTimer = setTimeout(() => lkPush(false), 1200); }
+  else lkMsg('已保存在本机；登录后点「同步」可存到云端');
 }
 function lkDialog(title, fields, onOk, hint) {
   const ov = document.createElement('div');
@@ -2157,30 +2155,42 @@ function lkSettings() {
 }
 const lkB64 = s => btoa(unescape(encodeURIComponent(s)));
 async function lkPush(manual) {
-  const c = lkCfg();
-  if (!c || !c.token || !c.owner || !c.repo) { if (manual) lkSettings(); return; }
-  const api = `https://api.github.com/repos/${c.owner}/${c.repo}/contents/${c.path || 'links.json'}`;
-  const hd = { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json' };
+  if (typeof currentUser === 'undefined' || !currentUser) {
+    if (manual) { lkMsg('请先登录（右上角「登录 / 存档」）再同步', false); showAuthModal(); }
+    return;
+  }
   lkMsg('同步中…');
   try {
-    let sha;
-    const r = await fetch(api + '?ref=' + encodeURIComponent(c.branch || 'main'), { headers: hd });
-    if (r.ok) sha = (await r.json()).sha; else if (r.status !== 404) throw new Error('读取失败 ' + r.status);
-    const body = { message: '更新网址导航', content: lkB64(JSON.stringify(LINKS, null, 2)), branch: c.branch || 'main' };
-    if (sha) body.sha = sha;
-    const p = await fetch(api, { method: 'PUT', headers: hd, body: JSON.stringify(body) });
-    if (!p.ok) throw new Error('写入失败 ' + p.status + '（检查 Token 权限/仓库名）');
-    lkSaveLocal(false); lkMsg('✔ 已同步到 GitHub（Pages 约 1 分钟后生效）', true);
-  } catch (e) { lkMsg('同步失败：' + e.message, false); }
+    let o = await new AV.Query('SiteLinks').equalTo('key', 'links').first();
+    if (!o) {
+      o = new AV.Object('SiteLinks'); o.set('key', 'links');
+      const acl = new AV.ACL(); acl.setPublicReadAccess(true); acl.setWriteAccess(currentUser, true); o.setACL(acl);
+    }
+    o.set('data', JSON.stringify(LINKS));
+    await o.save();
+    lkSaveLocal(false); lkMsg('✔ 已同步到云端', true);
+  } catch (e) { lkMsg('同步失败：' + (e.message || e), false); }
 }
+// 启动：本机有未同步修改就用本机的，否则读取云端
 (function lkInit() {
   let local = null; try { local = JSON.parse(localStorage.getItem(LK_KEY) || 'null'); } catch (e) {}
   if (local && Array.isArray(local.links)) LINKS = local.links;
+  if (!localStorage.getItem('lkMig1')) {
+    localStorage.setItem('lkMig1', '1');
+    if (local && Array.isArray(local.links) && !LINKS.some(l => /modelscope\.cn/.test(l.url))) {
+      LINKS.push({ name: '免费Token', url: 'https://modelscope.cn/magicube/usage?tab=record' });
+      lkSaveLocal(true); local = { links: LINKS, dirty: true };
+    }
+  }
   lkRender();
-  if (!local || !local.dirty) {
-    fetch('links.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(d => {
-      if (Array.isArray(d) && d.length) { LINKS = d; lkSaveLocal(false); lkRender(); }
-    }).catch(() => {});
+  if (!(local && local.dirty)) {
+    try {
+      new AV.Query('SiteLinks').equalTo('key', 'links').first().then(o => {
+        if (!o) return;
+        const d = JSON.parse(o.get('data') || '[]');
+        if (Array.isArray(d) && d.length) { LINKS = d; lkSaveLocal(false); lkRender(); }
+      }).catch(() => {});
+    } catch (e) {}
   }
 })();
 </script>
