@@ -190,5 +190,9 @@
   {
     "name": "免费Token",
     "url": "https://modelscope.cn/magicube/usage?tab=record"
+  },
+  {
+    "name": "音乐会议",
+    "url": "https://heyan9.github.io/music/"
   }
 ]
