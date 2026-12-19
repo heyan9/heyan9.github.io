@@ -84,10 +84,6 @@
     "url": "https://www.google.com.hk/"
   },
   {
-    "name": "88影视",
-    "url": "https://www.88mv.org/?ref=88ys.cn"
-  },
-  {
     "name": "视频BT",
     "url": "https://www.66yingshi.com/"
   },
@@ -134,10 +130,6 @@
   {
     "name": "最新clash",
     "url": "https://github.com/clashbk/clash/wiki/flclash"
-  },
-  {
-    "name": "墨迹天气",
-    "url": "https://tianqi.moji.com/weather/china/hunan/miluo"
   },
   {
     "name": "壁纸下载",
@@ -198,5 +190,9 @@
   {
     "name": "预测",
     "url": "https://heyan9.github.io/avengers/"
+  },
+  {
+    "name": "奇的故事1",
+    "url": "https://heyan9.github.io/%E5%86%8D%E5%9D%90%E4%B8%80%E7%AB%99%C2%B7%E7%BB%88%E7%82%B9.html"
   }
 ]
